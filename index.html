@@ -651,7 +651,7 @@ const demo=()=>[['The Count of Monte Cristo','#6f2a35','#ecc987',40],['Jane Eyre
 const prev=(L,n,dim,min=1)=>{const W=Math.min(560,innerWidth);setTimeout(()=>{const e=$('obV');if(e)e.innerHTML=build(e,L,dft,W,min,dft.name,1,196)},0);return`<div class="prev ${dim?'dimb':''}" id="obV" style="height:${Math.round(n*196)}px"></div>`};
 const cho=(o,v,at)=>Object.entries(o).map(([k,n])=>`<button data-${at}="${k}" aria-pressed="${k===v}">${n}</button>`).join('');
 /* installation sur le téléphone et rappels */
-const PUSH='';/* adresse du serveur de rappels */
+const PUSH='https://my-shelf-reminders.pages.dev';/* adresse du serveur de rappels */
 const IOS=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),INST=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 async function getApp(){
  if(bip){bip.prompt();const r=await bip.userChoice;bip=null;return r.outcome==='accepted'}

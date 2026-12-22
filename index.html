@@ -159,6 +159,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:6px}
  <div class="lb" id="wFace">Display<div class="seg" id="sFace"></div></div>
  <label>Title<input type="text" id="iT" autocomplete="off" maxlength="160"></label>
  <label>Author<input type="text" id="iA" autocomplete="off" maxlength="120"></label>
+ <label>Pages<input type="text" id="iP" inputmode="numeric" autocomplete="off" maxlength="4"></label>
  <div class="lb">Shelf<div class="seg" id="sShelf"></div></div>
  <div class="lb" id="wCol">Spine color<div class="sw" id="sCol"></div></div>
  <div class="two"><label>Height<input type="range" id="iH" min="60" max="100"></label><label id="wW">Thickness<input type="range" id="iW" min="16" max="56"></label></div>
@@ -423,7 +424,7 @@ function openBook(o){
  $('bkT').textContent=isNew?'New book':'Book details';$('bSave').textContent=isNew?"Put on the shelf":'Save';
  $('wEd').hidden=$('bDel').hidden=isNew;
  $('iQ').value='';$('res').hidden=$('qM').hidden=true;$('res').innerHTML='';sid++;busy(false);$('wEds').hidden=$('bCr').hidden=true;
- $('iT').value=bk.t;$('iA').value=bk.a;$('iN').value=bk.n||'';$('iH').value=bk.h;$('iW').value=bk.w;
+ $('iT').value=bk.t;$('iA').value=bk.a;$('iN').value=bk.n||'';$('iP').value=bk.pg||'';$('iH').value=bk.h;$('iW').value=bk.w;
  seg('sShelf',Object.entries(SH),bk.shelf,k=>bk.shelf=k);
  $('sCol').innerHTML=COL.map((c,i)=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Color ${i+1}" aria-pressed="${c===bk.col}"></button>`).join('');
  stars();faces();pv();if(!$('dBook').open)$('dBook').showModal();$('dBook').scrollTop=0;
@@ -484,11 +485,12 @@ async function seek(v){
   $('res').innerHTML=r.map((x,i)=>`<button type="button" data-i="${i}"><i ${x.u?`style="background-image:url(${x.u.replace('600x600bb','200x200bb').replace('-L.jpg','-M.jpg')})"`:''}></i><span><b>${esc(x.t)}</b><span>${esc([x.a,x.n?x.n+' pages':'',x.y||''].filter(Boolean).join(', '))}</span></span></button>`).join('');
  }catch(e){if(me===ab&&!me.signal.aborted){$('res').hidden=true;say(navigator.onLine?'Search isn’t responding. Try again in a moment.':'You’re offline. You can fill in the details by hand.')}}
 }
-const thick=(B,n)=>{if(n>10){B.pg=n;B.w=Math.max(18,Math.min(56,Math.round(15+n*.047)));if(bk===B){$('iW').value=B.w;pv()}}};
+const thick=(B,n)=>{if(n>10){B.pg=n;B.w=Math.max(18,Math.min(56,Math.round(15+n*.047)));if(bk===B){$('iW').value=B.w;$('iP').value=n;pv()}}};
+$('iP').oninput=()=>{const n=parseInt($('iP').value)||0;bk.pg=n;if(n>10){bk.w=Math.max(18,Math.min(56,Math.round(15+n*.047)));$('iW').value=bk.w;pv()}};
 $('res').onclick=e=>{const b=e.target.closest('button');if(b)choose(found[b.dataset.i])};
 async function choose(x,keep){
  const me=++sid,B=bk;Object.assign(B,{t:x.t,a:x.a});if(!keep)Object.assign(B,{cov:'',front:false,ink:'',ac:'',photo:''});
- $('iT').value=B.t;$('iA').value=B.a;$('res').hidden=true;$('iQ').value='';$('wEds').hidden=true;$('bCr').hidden=true;thick(B,x.n);pv();
+ $('iT').value=B.t;$('iA').value=B.a;$('res').hidden=true;$('iQ').value='';$('wEds').hidden=true;$('bCr').hidden=true;B.pg=0;$('iP').value='';thick(B,x.n);pv();
  if(!x.n)pagesOf(x.t,x.a).then(n=>{if(me===sid&&bk===B)thick(B,n)});
  if(keep)return;editions(x,me);
  if(!x.u){say('No cover in the catalog. Add a screenshot or a photo for a matching spine.');return}

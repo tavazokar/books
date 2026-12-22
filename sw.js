@@ -1,6 +1,6 @@
 // Garde l'app ouvrable sans connexion. La recherche, elle, a besoin d'Internet.
-const C = 'mon-etagere-v8';
-const APP = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'a-decor.webp?v=5', 'a-perso.webp?v=5', 'a-grain.webp', 'a-sapin.webp', 'a-salon-noel.webp', 'a-mur-chocolat.webp', 'a-bois-noyer.webp', 'a-mont-noyer.webp'];
+const C = 'mon-etagere-v9';
+const APP = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'a-decor.webp?v=6', 'a-perso.webp?v=6', 'a-grain.webp', 'a-sapin.webp', 'a-facade-noel.webp', 'a-mur-chocolat.webp', 'a-bois-noyer.webp', 'a-mont-noyer.webp'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(APP)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('mon-etagere-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())

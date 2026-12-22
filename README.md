@@ -1,5 +1,5 @@
-# Mon étagère
+# My Shelf
 
-Bibliothèque virtuelle à installer sur l'écran d'accueil : on cherche un livre, sa tranche est dessinée aux couleurs de la couverture, et il se range sur l'étagère.
+A virtual bookshelf you install on your home screen: search for a book, its spine is drawn in the colors of its cover, and it takes its place on the shelf.
 
-Les livres sont enregistrés sur l'appareil. Recherche et couvertures : [Open Library](https://openlibrary.org).
+Each visitor has their own private shelf, saved only on their device. Search and covers: [Open Library](https://openlibrary.org). All illustrations are original.

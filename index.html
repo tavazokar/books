@@ -49,7 +49,8 @@ header{padding:calc(var(--top) + 12px) max(16px,env(safe-area-inset-right,0px)) 
  <div class="tabs" role="tablist" id="tabs"></div>
  <input id="find" type="search" placeholder="Title or author" aria-label="Title or author" hidden>
 </header>
-<div id="inst" hidden><p>Install your shelf before adding books: tap Share, then “Add to Home Screen”.</p><button id="bInst">Later</button></div>
+<dialog id="dGet" aria-label="Download My Shelf"><div class="get"><h2>Three taps and it’s yours</h2><ol class="ins"><li><svg viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 11H5v10h14V11h-2"/></svg><span>Tap <b>Share</b> in Safari. Can’t see it? Tap <b>•••</b> first.</span></li><li><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>, then <b>Add</b></span></li><li><img src="icon-180.png" alt=""><span>Open <b>My Shelf</b> from your home screen and add your books there</span></li></ol><p class="sm" style="margin:16px 24px 0">Already added books here? In Settings, tap Export, then Import the file in the installed app.</p><button class="pri" data-x style="width:calc(100% - 48px);margin:20px 24px 0">Got it</button><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></div></dialog>
+<div id="inst" hidden><p>Keep your books on this phone.</p><button id="bGet" style="background:#2b1708;color:#f8e9cf;border-radius:99px;padding:0 18px">Download</button><button id="bInst">Later</button></div>
 <style>
 #case{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;background-size:300px;background-attachment:local;-webkit-overflow-scrolling:touch;padding-bottom:0}
 .post{position:absolute;top:0;bottom:0;width:13px;z-index:3;background-size:13px 330px;box-shadow:0 0 10px #000a}.post.r{right:0;transform:scaleX(-1)}
@@ -93,7 +94,7 @@ nav .plus{background:var(--cream);color:#1b1210;border-radius:28px;width:auto;pa
 #me{width:44px;height:44px;border-radius:50%;padding:0;min-height:0;background:#2a2122;overflow:hidden;border:1px solid var(--line)}#me .pic,.av .pic{filter:none}.av{-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
 #lec{flex:1;overflow-y:auto;padding:14px 16px 24px}#lec>*{margin-block:0 18px}#lec>button{display:block;width:100%}
 .room{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#000 center/cover;width:100%;max-width:520px;margin-inline:auto;box-shadow:inset 0 0 0 1px #fff2}
-.ins{list-style:none;margin:26px 24px 0;padding:0;display:grid;gap:12px}.ins li{display:flex;align-items:center;gap:16px;background:#1d1617;border:1px solid var(--line);border-radius:18px;padding:16px;font-size:17px}.ins svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--brass);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.ins img{width:34px;height:34px;border-radius:8px}.room.full{aspect-ratio:4/5;background-position:50% 70%}#obB .room.full{aspect-ratio:1}.room>span{position:absolute;display:block}.room .pic{filter:drop-shadow(0 6px 10px #0009)}
+.get{padding:26px 0 8px;text-align:left}.get h2{margin:0 24px}.arr{display:block;width:44px;height:44px;margin:10px auto 0;fill:none;stroke:var(--brass);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:dn 1.1s ease-in-out infinite alternate}@keyframes dn{to{transform:translateY(9px)}}@media(prefers-reduced-motion:reduce){.arr{animation:none}}.ins{list-style:none;margin:26px 24px 0;padding:0;display:grid;gap:12px}.ins li{display:flex;align-items:center;gap:16px;background:#1d1617;border:1px solid var(--line);border-radius:18px;padding:16px;font-size:17px}.ins svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--brass);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.ins img{width:34px;height:34px;border-radius:8px}.room.full{aspect-ratio:4/5;background-position:50% 70%}#obB .room.full{aspect-ratio:1}.room>span{position:absolute;display:block}.room .pic{filter:drop-shadow(0 6px 10px #0009)}
 .wk{display:flex;justify-content:space-between;max-width:420px;margin-inline:auto;width:100%}.wk span{display:grid;justify-items:center;gap:6px;font-size:14px;color:var(--soft)}.wk i{width:32px;height:32px;border-radius:50%;background:#2a2122;display:grid;place-items:center;font-style:normal;color:#1b1210}.wk .pl i{box-shadow:inset 0 0 0 2px var(--brass)}.wk .ok i{background:var(--brass)}
 .stats{display:grid;grid-template-columns:1fr 1fr;background:var(--sheet);border:1px solid var(--line);border-radius:18px;text-align:center}.stats div{padding:14px 8px}.stats div+div{border-left:1px solid var(--line)}.stats b{display:block;font:650 26px/1.1 Fraunces,Georgia,serif}.stats span{color:var(--soft);font-size:14px}
 </style>
@@ -249,7 +250,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let RH=158;
 
 /* ---------- état et stockage ---------- */
-let items=new Map,cfg={name:'My Shelf',wall:'chocolat',wood:'noyer',light:'guirlande',rows:2,goal:12,view:'salon',amb:'noel',pet:'chat',who:'renard',pseudo:'',days:[],time:'',log:[],done:0},view='et',tab='lu',q='',ready=false,mode='local',idb=null,db=null,assets=null,dl=null,path='',noSave=false;
+let items=new Map,cfg={name:'My Shelf',wall:'chocolat',wood:'noyer',light:'guirlande',rows:2,goal:12,view:'salon',amb:'noel',pet:'chat',who:'mouton',pseudo:'',days:[],time:'',log:[],done:0},view='et',tab='lu',q='',ready=false,mode='local',idb=null,db=null,assets=null,dl=null,path='',noSave=false;
 const pend=new Map;
 const req=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
 const store=m=>idb.transaction('k',m).objectStore('k');
@@ -624,7 +625,7 @@ $('oDel').onclick=()=>{const o=items.get(ob.id);$('dObj').close();if(o)drop(o)};
 const ST=['bienvenue','app','but','piece','style','decor','rythme','rappel','perso','pseudo'];
 let oS=0,solo=false,dft=null,uT='wall';
 /* ruche de personnages : on glisse dans tous les sens, celui du milieu est choisi */
-const HV=['boss','renard','tigre','dreamer','rebel','mouton','hibou','witch','loup','detective','lapin','muse','prince','ours','scholar','raton','gamer','cerf','golden','artist','nuit','queen','herisson','panda'],HX=112,HY=100,HW=6*HX,HH=4*HY;
+const HV=['boss','mouton','renard','tigre','rebel','dreamer','hibou','witch','loup','detective','lapin','muse','prince','ours','scholar','raton','gamer','cerf','golden','artist','nuit','queen','herisson','panda'],HX=112,HY=100,HW=6*HX,HH=4*HY;
 let hvS=null;
 function hive(){
  const el=$('hive');hvS=null;if(!el)return;
@@ -652,6 +653,9 @@ const cho=(o,v,at)=>Object.entries(o).map(([k,n])=>`<button data-${at}="${k}" ar
 /* installation sur le téléphone et rappels */
 const PUSH='';/* adresse du serveur de rappels */
 const IOS=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),INST=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+async function getApp(){
+ if(bip){bip.prompt();const r=await bip.userChoice;bip=null;return r.outcome==='accepted'}
+ $('dGet').showModal();return false}
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
 const off=k=>k==='app'?INST()||!(IOS||bip):k==='rappel'?!dft.days.length||!dft.time:false;
 const canPush=()=>!!PUSH&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
@@ -662,7 +666,7 @@ async function pushOn(c){const g=await navigator.serviceWorker.ready;let u=await
 async function pushSync(c){if(!canPush()||!c.push||Notification.permission!=='granted')return;
  try{if(c.days?.length&&c.time)await pushOn(c);else{const u=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(u)await tell('/off',{ep:u.endpoint})}}catch(e){}}
 const VI={
-app:()=>[`<h2>Put My Shelf on your phone</h2><p>${IOS?'Do this first: your books are saved inside the installed app.':'It opens like any other app, even offline.'}</p>${IOS?`<ol class="ins"><li><svg viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 11H5v10h14V11h-2"/></svg><span>In Safari, tap <b>Share</b></span></li><li><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b></span></li><li><img src="icon-180.png" alt=""><span>Open <b>My Shelf</b> from your home screen</span></li></ol>`:'<div style="padding:26px 24px"><img src="icon-512.png" alt="" style="width:132px;border-radius:30px;display:block;margin:0 auto 26px"><button class="pri" data-install style="width:100%">Install the app</button></div>'}`,'Continue in the browser'],
+app:()=>[`<div style="padding:26px 24px 0;text-align:center"><img src="icon-512.png" alt="" style="width:128px;border-radius:29px;display:block;margin:0 auto 22px;box-shadow:0 14px 34px #000a"></div><h2 style="text-align:center">Get My Shelf on your phone</h2><p style="text-align:center">Its own icon, full screen, and your books stay saved on this phone, even with the web page closed.</p><div style="padding:24px 24px 0"><button class="pri" data-install style="width:100%">Download</button></div>`,'Continue in the browser'],
 bienvenue:()=>[`<div style="padding:0 0 20px">${prev([...demo().slice(0,4),{id:'c',kind:'dec',dec:'chat',h:88},...demo().slice(4,6),{id:'p',kind:'dec',dec:'plante',h:92},...demo().slice(6,18)],2,0,2)}</div><h2>Your bookshelf, just like the one at home</h2><p>Your real books, your decor and your reading nook. Let’s set it all up.</p>`,'Set up my shelf'],
 but:()=>{const g=dft.goal;return[`<h2>How many books in ${GY()}?</h2><p>We’ll save the space on your shelves.</p><div class="big"><button data-g="-1" aria-label="Less">−</button><b>${g}</b><button data-g="1" aria-label="More">+</button></div><div class="chips" style="justify-content:center">${[6,12,24,52].map(n=>`<button data-gn="${n}" aria-pressed="${n===g}">${n}</button>`).join('')}</div><div style="margin-top:14px">${prev(Array.from({length:Math.min(g,60)},(_,i)=>({...demo()[i%18],id:'g'+i,w:20+i*7%12,t:i<18?demo()[i%18].t:' '})),1,0)}</div><div class="stats"><div><b>${(g*2.5/100).toLocaleString('en-GB',{maximumFractionDigits:1,minimumFractionDigits:1})} m</b><span>of shelf</span></div><div><b>${Math.max(1,Math.round(365/g))} days</b><span>per book</span></div></div>`]},
 piece:()=>[`<h2>Where do you love to read?</h2><p>${FULL[dft.view]?'Your reading nook.':'Your reading nook. With a cat or a dog?'}</p><div style="padding:0 20px">${room(dft)}</div>${FULL[dft.view]?'':`<div class="chips">${cho(AMBI,dft.amb,'amb')}</div><div class="chips">${cho({chat:'Cat',chien:'Dog',aucun:'No pet'},dft.pet,'pet')}</div>`}<div class="sc">${Object.entries(VIEW).map(([k,n])=>`<button data-view="${k}" aria-pressed="${k===dft.view}"><i style="background:url(a-${k}-${FULL[k]?'noel':pick(AMBI,dft.amb,'classique')}.webp) center/cover"></i>${n}</button>`).join('')}</div>`],
@@ -688,7 +692,7 @@ async function give(name,type,data){const f=new File([data],name,{type});
 $('ob').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id==='obK'){if(solo&&ST[oS]!=='rappel'){$('ob').hidden=true;return}oS--;while(oS&&off(ST[oS]))oS--;obd(1);return}
  if('next'in d||'skip'in d){await nxt('skip'in d);return}
- if('install'in d){if(bip){bip.prompt();const r=await bip.userChoice;bip=null;if(r.outcome==='accepted')nxt()}return}
+ if('install'in d){if(await getApp())nxt();return}
  if('push'in d){b.disabled=true;try{if(await Notification.requestPermission()!=='granted'){toast('Notifications are off. You can allow them in your phone settings.');obd();return}await pushOn(dft);dft.push=true}catch(x){toast('That didn’t work. Check your connection and try again.')}obd();return}
  if('ics'in d){const[a,z]=slot();try{await give('reading-reminder.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mon etagere//FR','BEGIN:VEVENT','UID:lecture-'+uid()+'@mon-etagere','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+a,'DTEND:'+z,'RRULE:'+rule(),'SUMMARY:Reading time','DESCRIPTION:Your reading nook is waiting.','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Reading time','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n'))}catch(x){if(x.name!=='AbortError')toast("That didn’t work. Try Google Calendar.")}return}
  if(d.g)dft.goal=Math.max(1,Math.min(365,dft.goal+ +d.g));else if(d.gn)dft.goal=+d.gn;else if(d.amb)dft.amb=d.amb;else if(d.pet)dft.pet=d.pet;else if(d.view)dft.view=d.view;else if(d.ut)uT=d.ut;else if(d.set)dft[uT]=uT==='rows'?+d.set:d.set;
@@ -746,7 +750,7 @@ navigator.storage?.persist?.().catch(()=>{});setTimeout(()=>pushSync(cfg),4000);
 {let later=false;try{later=sessionStorage.later}catch(e){}
  const ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  $('inst').hidden=!ios||navigator.standalone===true||matchMedia('(display-mode:standalone)').matches||!!later;
- $('bInst').onclick=()=>{$('inst').hidden=true;try{sessionStorage.later=1}catch(e){}}}
+ $('bGet').onclick=getApp;$('bInst').onclick=()=>{$('inst').hidden=true;try{sessionStorage.later=1}catch(e){}}}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({tab,bk:$('dBook').open?bk:null}));
 const restore=d=>{if(d?.bk)openBook(d.bk)};

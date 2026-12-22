@@ -258,7 +258,7 @@ const svg=k=>{const[,,x,y,w,h]=D[k];return`<span class="pic" style="background-i
 const ratio=k=>D[k][4]/D[k][5];
 const PE={renard:'Fox',tigre:'Cat',pingouin:'Penguin',chouette:'Barn Owl',capybara:'Capybara',fennec:'Fennec',herisson:'Hedgehog',veau:'Highland Calf',koala:'Koala',macareux:'Puffin',pandaroux:'Red Panda',ecureuil:'Squirrel',loutre:'Otter',panthere:'Snow Leopard',aria:'Aria',luna:'Luna',iris:'Iris',noah:'Noah',kai:'Kai',zane:'Zane',nora:'Nora',mouton:'Kobayich'},PK=Object.keys(PE);
 const own=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u||'');
-const face=(k,c=cfg)=>{if(k==='own'&&own(c.face))return`<span class="pic" style="background:url(${c.face}) center/cover;border-radius:50%"></span>`;if(k==='mouton')return`<span class="pic" style="background-image:url(https://raw.githubusercontent.com/tavazokar/books/main/kobayich.webp);background-size:cover;background-position:center"></span>`;const i=Math.max(0,PK.indexOf(k));return`<span class="pic" style="background-image:url(a-perso.webp?v=8);background-size:600% 400%;background-position:${i%6*20}% ${(i/6|0)*100/3}%"></span>`};
+const face=(k,c=cfg)=>{if(k==='own'&&own(c.face))return`<span class="pic" style="background:url(${c.face}) center/cover;border-radius:50%"></span>`;const i=Math.max(0,PK.indexOf(k));return`<span class="pic" style="background-image:url(a-perso.webp?v=8);background-size:600% 400%;background-position:${i%6*20}% ${(i/6|0)*100/3}%"></span>`};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let RH=158;
 
@@ -303,7 +303,6 @@ async function start(d){
  if(d&&SH[d.tab])tab=d.tab;
  await local.open();
  try{(await local.all()).forEach(take)}catch(e){noSave=true}
- cfg.who='mouton';
  const c=window.claude;
  if(!c?.use){ready=true;draw();restore(d);if(!cfg.done)hello();return}
  draw();restore(d);

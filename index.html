@@ -256,9 +256,9 @@ const AW=1600,AH=1418;
 const D={"dragon": ["Sleeping Dragon", 0.5, 361, 1064, 456, 329, 0.09, 0], "bougies": ["Melted Candles", 0.74, 0, 563, 308, 497, 0.05, 1], "grimoire": ["Open Spellbook", 0.64, 1033, 563, 399, 413, 0.07, 0], "tableau": ["Village Painting", 0.74, 312, 563, 488, 433, 0.005, 0], "lanterne": ["Lantern", 0.84, 0, 0, 321, 559, 0.03, 1], "gemme": ["Crystal Tome", 0.4, 0, 1064, 357, 354, 0.03, 0], "fiole": ["Glowing Potion", 0.62, 804, 563, 225, 428, 0.03, 1], "bougie": ["Holly Candle", 0.82, 871, 0, 422, 523, 0.07, 1], "sablier": ["Hourglass", 0.76, 325, 0, 291, 558, 0.03, 0], "vase": ["Lavender", 0.95, 620, 0, 247, 537, 0.02, 0]};
 const svg=k=>{const[,,x,y,w,h]=D[k];return`<span class="pic" style="background-image:url(a-decor.webp?v=7);background-size:${AW/w*100}% ${AH/h*100}%;background-position:${x/(AW-w)*100}% ${y/(AH-h)*100}%"></span>`};
 const ratio=k=>D[k][4]/D[k][5];
-const PE={renard:'Fox',tigre:'Cat',pingouin:'Penguin',chouette:'Barn Owl',capybara:'Capybara',fennec:'Fennec',herisson:'Hedgehog',veau:'Highland Calf',koala:'Koala',macareux:'Puffin',pandaroux:'Red Panda',ecureuil:'Squirrel',loutre:'Otter',panthere:'Snow Leopard',aria:'Aria',luna:'Luna',iris:'Iris',noah:'Noah',kai:'Kai',zane:'Zane',nora:'Nora',mouton:'Kobayich'},PK=Object.keys(PE);
+const PE={renard:'Fox',tigre:'Cat',pingouin:'Penguin',chouette:'Barn Owl',capybara:'Capybara',fennec:'Fennec',herisson:'Hedgehog',veau:'Highland Calf',koala:'Koala',macareux:'Puffin',pandaroux:'Red Panda',ecureuil:'Squirrel',loutre:'Otter',panthere:'Snow Leopard',aria:'Aria',luna:'Luna',iris:'Iris',noah:'Noah',kai:'Kai',zane:'Zane',nora:'Nora',mouton:'Kobayich',nada:'Nada'},PK=Object.keys(PE);
 const own=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u||'');
-const face=(k,c=cfg)=>{if(k==='own'&&own(c.face))return`<span class="pic" style="background:url(${c.face}) center/cover;border-radius:50%"></span>`;const i=Math.max(0,PK.indexOf(k));return`<span class="pic" style="background-image:url(a-perso.webp?v=9);background-size:600% 400%;background-position:${i%6*20}% ${(i/6|0)*100/3}%"></span>`};
+const face=(k,c=cfg)=>{if(k==='own'&&own(c.face))return`<span class="pic" style="background:url(${c.face}) center/cover;border-radius:50%"></span>`;if(k==='nada')return`<span class="pic" style="background:url(nada.webp?v=1) center/contain no-repeat"></span>`;const i=Math.max(0,PK.indexOf(k));return`<span class="pic" style="background-image:url(a-perso.webp?v=9);background-size:600% 400%;background-position:${i%6*20}% ${(i/6|0)*100/3}%"></span>`};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let RH=158;
 
@@ -405,7 +405,7 @@ function paint(){
 /* ---------- coin lecture ---------- */
 const VIEW={facade:['Barcelona Window',1],salon:['Winter Armchair',.8],biblio:['Library Window',.8]};
 const seat=c=>Object.hasOwn(VIEW,c.view)?c.view:'facade';
-function room(c){const v=seat(c);return`<div class="room full" style="--ar:${VIEW[v][1]};background-image:url(a-${v}-noel.webp?v=9)"></div>`}
+function room(c){const v=seat(c);return`<div class="room full" style="--ar:${VIEW[v][1]};background-image:url(a-${v}-noel.webp?v=9)">${v==='biblio'?'<img src="nada.webp?v=1" alt="" style="position:absolute;left:8%;top:42%;width:25%;height:28%;object-fit:contain;filter:drop-shadow(0 6px 10px #0009)">':''}</div>`}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),DN=['M','T','W','T','F','S','S'],DF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 function lecture(){
  const n=new Date,t=iso(n),log=new Set(cfg.log||[]),mon=new Date(n);mon.setDate(n.getDate()-(n.getDay()+6)%7);
@@ -657,7 +657,7 @@ $('oDel').onclick=()=>{const o=items.get(ob.id);$('dObj').close();if(o)drop(o)};
 const ST=['bienvenue','app','but','piece','style','decor','rythme','rappel','perso','pseudo'];
 let oS=0,solo=false,dft=null,uT='wall';
 /* ruche de personnages : on glisse dans tous les sens, celui du milieu est choisi */
-const HV=['aria', 'mouton', 'noah', 'tigre', 'loutre', 'luna', 'koala', 'kai', 'pandaroux', 'fennec', 'nora', 'capybara', 'pingouin', 'iris', 'veau', 'zane', 'panthere', 'chouette', 'macareux', 'herisson', 'ecureuil', 'renard', 'tigre', 'noah'],HX=112,HY=100,HW=6*HX,HH=4*HY;
+const HV=['aria', 'mouton', 'nada', 'noah', 'tigre', 'loutre', 'luna', 'koala', 'kai', 'pandaroux', 'fennec', 'nora', 'capybara', 'pingouin', 'iris', 'veau', 'zane', 'panthere', 'chouette', 'macareux', 'herisson', 'ecureuil', 'renard', 'tigre', 'noah'],HX=112,HY=100,HW=6*HX,HH=4*HY;
 let hvS=null;
 function hive(){
  const el=$('hive');hvS=null;if(!el)return;

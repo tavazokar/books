@@ -1,5 +1,5 @@
 // Garde l'app ouvrable sans connexion. La recherche, elle, a besoin d'Internet.
-const C = 'mon-etagere-v22';
+const C = 'mon-etagere-v23';
 const APP = ['./', 'manifest.webmanifest', 'icon-180.png?v=2', 'icon-192.png?v=2', 'a-decor.webp?v=9', 'a-perso.webp?v=9', 'a-grain.webp', 'a-sapin.webp', 'a-facade-noel.webp?v=9', 'a-mur-chocolat.webp?v=7', 'a-bois-noyer.webp?v=7', 'a-mont-noyer.webp?v=7'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(APP)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(

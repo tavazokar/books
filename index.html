@@ -256,9 +256,9 @@ const AW=1600,AH=1418;
 const D={"dragon": ["Sleeping Dragon", 0.5, 361, 1064, 456, 329, 0.09, 0], "bougies": ["Melted Candles", 0.74, 0, 563, 308, 497, 0.05, 1], "grimoire": ["Open Spellbook", 0.64, 1033, 563, 399, 413, 0.07, 0], "tableau": ["Village Painting", 0.74, 312, 563, 488, 433, 0.005, 0], "lanterne": ["Lantern", 0.84, 0, 0, 321, 559, 0.03, 1], "gemme": ["Crystal Tome", 0.4, 0, 1064, 357, 354, 0.03, 0], "fiole": ["Glowing Potion", 0.62, 804, 563, 225, 428, 0.03, 1], "bougie": ["Holly Candle", 0.82, 871, 0, 422, 523, 0.07, 1], "sablier": ["Hourglass", 0.76, 325, 0, 291, 558, 0.03, 0], "vase": ["Lavender", 0.95, 620, 0, 247, 537, 0.02, 0]};
 const svg=k=>{const[,,x,y,w,h]=D[k];return`<span class="pic" style="background-image:url(a-decor.webp?v=7);background-size:${AW/w*100}% ${AH/h*100}%;background-position:${x/(AW-w)*100}% ${y/(AH-h)*100}%"></span>`};
 const ratio=k=>D[k][4]/D[k][5];
-const PE={renard:'Fox',tigre:'Cat',pingouin:'Penguin',chouette:'Barn Owl',capybara:'Capybara',fennec:'Fennec',herisson:'Hedgehog',veau:'Highland Calf',koala:'Koala',macareux:'Puffin',pandaroux:'Red Panda',ecureuil:'Squirrel',loutre:'Otter',panthere:'Snow Leopard',aria:'Aria',luna:'Luna',iris:'Iris',noah:'Noah',kai:'Kai',zane:'Zane',nora:'Nora',mouton:'Kobayich',nada:'Nada'},PK=Object.keys(PE);
+const PE={renard:'Fox',tigre:'Cat',pingouin:'Penguin',chouette:'Barn Owl',capybara:'Capybara',fennec:'Fennec',herisson:'Hedgehog',veau:'Highland Calf',koala:'Koala',macareux:'Puffin',pandaroux:'Red Panda',ecureuil:'Squirrel',loutre:'Otter',panthere:'Snow Leopard',aria:'Aria',luna:'Luna',iris:'Iris',noah:'Noah',kai:'Kai',zane:'Zane',nora:'Nora',mouton:'Kobayich',nada:'Nada',tabby:'Tabby',golden:'Golden'},PK=Object.keys(PE);
 const own=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u||'');
-const face=(k,c=cfg)=>{if(k==='own'&&own(c.face))return`<span class="pic" style="background:url(${c.face}) center/cover;border-radius:50%"></span>`;if(k==='nada')return`<span class="pic" style="background:url(nada.webp?v=2) center/contain no-repeat"></span>`;const i=Math.max(0,PK.indexOf(k));return`<span class="pic" style="background-image:url(a-perso.webp?v=9);background-size:600% 400%;background-position:${i%6*20}% ${(i/6|0)*100/3}%"></span>`};
+const face=(k,c=cfg)=>{if(k==='own'&&own(c.face))return`<span class="pic" style="background:url(${c.face}) center/cover;border-radius:50%"></span>`;if(k==='nada')return`<span class="pic" style="background:url(nada.webp?v=2) center/contain no-repeat"></span>`;if(k==='tabby'||k==='golden')return`<span class="pic" style="background:url(a-perso-${k}.webp?v=1) center/contain no-repeat"></span>`;const i=Math.max(0,PK.indexOf(k));return`<span class="pic" style="background-image:url(a-perso.webp?v=9);background-size:600% 400%;background-position:${i%6*20}% ${(i/6|0)*100/3}%"></span>`};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let RH=158;
 
@@ -658,11 +658,11 @@ $('oDel').onclick=()=>{const o=items.get(ob.id);$('dObj').close();if(o)drop(o)};
 const ST=['bienvenue','app','but','piece','style','decor','rythme','rappel','perso','pseudo'];
 let oS=0,solo=false,dft=null,uT='wall';
 /* ruche de personnages : on glisse dans tous les sens, celui du milieu est choisi */
-const HV=['renard', 'mouton', 'nada', 'veau', 'panthere', 'aria', 'noah', 'pingouin', 'chouette', 'luna', 'capybara', 'herisson', 'tigre', 'pandaroux', 'kai', 'loutre', 'fennec', 'iris', 'zane', 'capybara', 'ecureuil', 'nora', 'koala', 'macareux'],HX=112,HY=100,HW=6*HX,HH=4*HY;
+const HV=['ecureuil','chouette','luna','capybara','koala','nora','herisson','noah','mouton','fennec','iris','macareux','pandaroux','capybara','tabby','renard','aria','tigre','ecureuil','veau','zane','kai','loutre','herisson','nada','panthere','pingouin','golden'],HC=7,HX=112,HY=100,HW=HC*HX,HH=4*HY;
 let hvS=null;
 function hive(){
  const el=$('hive');hvS=null;if(!el)return;
- const it=[...el.children],cell=i=>[(i%6+(i/6|0)%2*.5)*HX,(i/6|0)*HY],w=(v,m)=>((v+m/2)%m+m)%m-m/2;
+ const it=[...el.children],cell=i=>[(i%HC+(i/HC|0)%2*.5)*HX,(i/HC|0)*HY],w=(v,m)=>((v+m/2)%m+m)%m-m/2;
  const me=hvS={el},a=Math.max(0,HV.indexOf(dft.who));let hold=dft.who==='own';let[x,y]=cell(a),tx=x,ty=y,drag=null,raf=0,cur=-1;
  const put=()=>{let b=0,bd=1e9;it.forEach((e,i)=>{const[c,r]=cell(i),dx=w(c-x,HW),dy=w(r-y,HH),d=Math.hypot(dx,dy);if(d<bd){bd=d;b=i}
    const g=Math.exp(-((d/72)**2)),p=d<1?0:30*Math.exp(-(((d-104)/62)**2))/d,sc=.44+.56*g;

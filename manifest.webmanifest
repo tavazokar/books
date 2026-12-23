@@ -1,6 +1,6 @@
 {
- "name": "My Shelf",
- "short_name": "My Shelf",
+ "name": "Bookish",
+ "short_name": "Bookish",
  "description": "Your virtual bookshelf",
  "lang": "en",
  "start_url": "./",

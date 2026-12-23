@@ -258,7 +258,7 @@ const svg=k=>{const[,,x,y,w,h]=D[k];return`<span class="pic" style="background-i
 const ratio=k=>D[k][4]/D[k][5];
 const PE={renard:'Fox',tigre:'Cat',pingouin:'Penguin',chouette:'Barn Owl',capybara:'Capybara',fennec:'Fennec',herisson:'Hedgehog',veau:'Highland Calf',koala:'Koala',macareux:'Puffin',pandaroux:'Red Panda',ecureuil:'Squirrel',loutre:'Otter',panthere:'Snow Leopard',aria:'Aria',luna:'Luna',iris:'Iris',noah:'Noah',kai:'Kai',zane:'Zane',nora:'Nora',mouton:'Kobayich',nada:'Nada'},PK=Object.keys(PE);
 const own=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u||'');
-const face=(k,c=cfg)=>{if(k==='own'&&own(c.face))return`<span class="pic" style="background:url(${c.face}) center/cover;border-radius:50%"></span>`;if(k==='nada')return`<span class="pic" style="background:url(nada.webp?v=1) center/contain no-repeat"></span>`;const i=Math.max(0,PK.indexOf(k));return`<span class="pic" style="background-image:url(a-perso.webp?v=9);background-size:600% 400%;background-position:${i%6*20}% ${(i/6|0)*100/3}%"></span>`};
+const face=(k,c=cfg)=>{if(k==='own'&&own(c.face))return`<span class="pic" style="background:url(${c.face}) center/cover;border-radius:50%"></span>`;if(k==='nada')return`<span class="pic" style="background:url(nada.webp?v=2) center/contain no-repeat"></span>`;const i=Math.max(0,PK.indexOf(k));return`<span class="pic" style="background-image:url(a-perso.webp?v=9);background-size:600% 400%;background-position:${i%6*20}% ${(i/6|0)*100/3}%"></span>`};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let RH=158;
 
@@ -405,7 +405,7 @@ function paint(){
 /* ---------- coin lecture ---------- */
 const VIEW={facade:['Barcelona Window',1],salon:['Winter Armchair',.8],biblio:['Library Window',.8]};
 const seat=c=>Object.hasOwn(VIEW,c.view)?c.view:'facade';
-function room(c){const v=seat(c);return`<div class="room full" style="--ar:${VIEW[v][1]};background-image:url(a-${v}-noel.webp?v=9)">${v==='biblio'?'<img src="nada.webp?v=1" alt="" style="position:absolute;left:8%;top:42%;width:25%;height:28%;object-fit:contain;filter:drop-shadow(0 6px 10px #0009)">':''}</div>`}
+function room(c){const v=seat(c);return`<div class="room full" style="--ar:${VIEW[v][1]};background-image:url(a-${v}-noel.webp?v=9)">${v==='biblio'?'<img src="nada.webp?v=2" alt="" style="position:absolute;left:6%;bottom:16%;width:27%;height:34%;object-fit:contain;filter:drop-shadow(0 6px 10px #0009)">':''}</div>`}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),DN=['M','T','W','T','F','S','S'],DF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 function lecture(){
  const n=new Date,t=iso(n),log=new Set(cfg.log||[]),mon=new Date(n);mon.setDate(n.getDate()-(n.getDay()+6)%7);

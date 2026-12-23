@@ -405,7 +405,7 @@ function paint(){
 /* ---------- coin lecture ---------- */
 const VIEW={facade:['Barcelona Window',1],salon:['Winter Armchair',.8],biblio:['Library Window',.8]};
 const seat=c=>Object.hasOwn(VIEW,c.view)?c.view:'facade';
-function room(c){const v=seat(c);return`<div class="room full" style="--ar:${VIEW[v][1]};background-image:url(a-${v}-noel.webp?v=9)">${v==='biblio'?'<img src="moomin-figurine.webp?v=1" alt="" style="position:absolute;left:19%;bottom:20%;width:10%;height:24%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 6px #0009)">':''}</div>`}
+function room(c){const v=seat(c);return`<div class="room full" style="--ar:${VIEW[v][1]};background-image:url(a-${v}-noel.webp?v=9)">${v==='biblio'?'<img src="moomin-figurine.webp?v=2" alt="Moomin figurine" style="position:absolute;z-index:20;display:block;visibility:visible;opacity:1;left:8%;bottom:21%;width:18%;height:30%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 6px #0009);pointer-events:none">':''}</div>`}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),DN=['M','T','W','T','F','S','S'],DF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 function lecture(){
  const n=new Date,t=iso(n),log=new Set(cfg.log||[]),mon=new Date(n);mon.setDate(n.getDate()-(n.getDay()+6)%7);

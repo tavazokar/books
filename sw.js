@@ -1,6 +1,6 @@
 // Garde l'app ouvrable sans connexion. La recherche, elle, a besoin d'Internet.
-const C = 'mon-etagere-v24';
-const APP = ['./', 'manifest.webmanifest', 'icon-180.png?v=3', 'icon-192.png?v=3', 'a-decor.webp?v=9', 'a-perso.webp?v=9', 'a-grain.webp', 'a-sapin.webp', 'a-facade-noel.webp?v=10', 'a-mur-chocolat.webp?v=7', 'a-bois-noyer.webp?v=7', 'a-mont-noyer.webp?v=7'];
+const C = 'mon-etagere-v25';
+const APP = ['./', 'manifest.webmanifest', 'icon-180.png?v=4', 'icon-192.png?v=4', 'a-decor.webp?v=9', 'a-perso.webp?v=9', 'a-grain.webp', 'a-sapin.webp', 'a-facade-noel.webp?v=10', 'a-mur-chocolat.webp?v=7', 'a-bois-noyer.webp?v=7', 'a-mont-noyer.webp?v=7'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(APP)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('mon-etagere-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())
@@ -22,5 +22,5 @@ const nom = () => new Promise(ok => { try { const r = indexedDB.open('mon-etager
   r.onupgradeneeded = () => r.result.createObjectStore('k');
   r.onsuccess = () => { try { const g = r.result.transaction('k').objectStore('k').get('_cfg'); g.onsuccess = () => { ok(g.result?.pseudo || ''); r.result.close(); }; g.onerror = () => ok(''); } catch (e) { ok(''); } };
   r.onerror = () => ok(''); } catch (e) { ok(''); } });
-self.addEventListener('push', e => e.waitUntil(nom().then(n => self.registration.showNotification('Time to read' + (n ? ', ' + n : ''), { body: 'Your reading nook is waiting.', icon: 'icon-192.png?v=3', badge: 'icon-192.png?v=3', tag: 'lecture' }))));
+self.addEventListener('push', e => e.waitUntil(nom().then(n => self.registration.showNotification('Time to read' + (n ? ', ' + n : ''), { body: 'Your reading nook is waiting.', icon: 'icon-192.png?v=4', badge: 'icon-192.png?v=4', tag: 'lecture' }))));
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.matchAll({ type: 'window' }).then(l => l[0] ? l[0].focus() : clients.openWindow('./'))); });

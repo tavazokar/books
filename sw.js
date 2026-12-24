@@ -1,6 +1,6 @@
 // Garde l'app ouvrable sans connexion. La recherche, elle, a besoin d'Internet.
-const C = 'mon-etagere-v32';
-const APP = ['./', 'manifest.webmanifest', 'icon-180.png?v=4', 'icon-192.png?v=4', 'a-decor.webp?v=10', 'a-perso.webp?v=9', 'a-grain.webp', 'a-sapin.webp?v=2', 'a-facade-noel.webp?v=10', 'a-mur-chocolat.webp?v=7', 'a-bois-noyer.webp?v=8', 'a-mont-noyer.webp?v=8'];
+const C = 'mon-etagere-v33';
+const APP = ['./', 'manifest.webmanifest', 'icon-180.png?v=4', 'icon-192.png?v=4', 'a-decor.webp?v=10', 'a-perso.webp?v=9', 'a-grain.webp', 'a-sapin.webp?v=2', 'a-facade-noel.webp?v=10', 'a-mur-sauge.webp?v=7', 'a-eq-laiton.webp', 'a-lampe.webp', 'a-bt-laiton.webp', 'a-bt-sombre.webp', 'a-bois-noyer.webp?v=9', 'a-mont-noyer.webp?v=8'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(APP)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('mon-etagere-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())

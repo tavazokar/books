@@ -82,7 +82,7 @@ header{padding:calc(var(--top) + 12px) max(16px,env(safe-area-inset-right,0px)) 
 @keyframes fl{0%,100%{opacity:1}22%{opacity:.84}38%{opacity:.97}57%{opacity:.78}74%{opacity:.94}}
 .pic{display:block;width:100%;height:100%;pointer-events:none;background-repeat:no-repeat;filter:drop-shadow(3px 3px 4px #0008)}
 .plate{position:absolute;z-index:5;left:50%;bottom:calc(var(--bh,16px)/2 - 9px);transform:translateX(-50%);height:18px;display:flex;align-items:center;background:linear-gradient(#f3e2b8,#d8b979);color:#33210f;font:650 12px/1 Fraunces,Georgia,serif;padding:0 12px 1px;border-radius:3px;box-shadow:0 1px 3px #0009,inset 0 0 0 .5px #fff8;white-space:nowrap;max-width:74%;overflow:hidden;text-overflow:ellipsis}
-.plate em{font:600 11px/1 Figtree,sans-serif;opacity:.7;margin-left:6px}.plate.top{top:3px;bottom:auto}.zh{position:relative;z-index:2;margin:auto auto calc(var(--rh)*.26);display:flex;align-items:center;gap:7px;font-size:15px;color:#f8eddccc;padding:0 16px;border-radius:22px;border:1px dashed #f8eddc59;background:#0003}.zh svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.zh{position:relative;z-index:2;margin:auto auto calc(var(--rh)*.26);display:flex;align-items:center;gap:7px;font-size:15px;color:#f8eddccc;padding:0 16px;border-radius:22px;border:1px dashed #f8eddc59;background:#0003}.zh svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .it.dc{isolation:isolate}.dc .pic{position:relative;z-index:1;filter:drop-shadow(5px 2px 5px #000b)}
 .dc::before{content:"";position:absolute;z-index:0;left:-4%;right:-8%;bottom:-5px;height:13px;border-radius:50%;background:radial-gradient(closest-side,#000 25%,#000d 55%,#0000)}
 .dc.lu::after{content:"";position:absolute;z-index:-1;inset:-34% -60% -6%;background:radial-gradient(closest-side,#ffb04a4d,#ff9a3018 55%,#0000);pointer-events:none}
@@ -392,9 +392,9 @@ const ROWS={2:'2 shelves',3:'3 shelves'},sz=()=>ROWS[cfg.sz]?+cfg.sz:3,rhOf=(rh,
 const pick=(o,k,d)=>Object.hasOwn(o,k)?k:d;
 const look=(el,c)=>{const w=pick(WALL,c.wall,'chocolat'),b=pick(WOOD,c.wood,'noyer'),l=lgt(c.light);el.style.backgroundImage=`url(a-mur-${w}.webp?v=7)`;el.style.setProperty('--bois',`url(a-bois-${b}.webp?v=8)`);el.dataset.l=l;return{l,post:`<i class="post" style="background-image:url(a-mont-${b}.webp?v=8)"></i><i class="post r" style="background-image:url(a-mont-${b}.webp?v=8)"></i>`}};
 /* placement libre : chaque objet garde sa rangée (r) et sa position (x, de 0 à 1) ; les autres remplissent la suite */
-let LAY=[],ZN=[];const ZO=['envie','alire','lu'],ZT={envie:'Wishlist',alire:'Reading & to read',lu:'Read'},ZH={envie:'Add a book you dream of',alire:'Add your next read',lu:'Add a book you’ve read'};
-/* une seule étagère : envies en haut, en cours et à lire au milieu, lus en bas. ZN donne la section de chaque planche */
-function zones(U){ZN=[];const out=[];for(const z of ZO){let r=arrange(list(z),U,1).filter(r=>r.length);if(!r.length)r=[[]];else if(z==='lu'&&r.at(-1).reduce((a,i)=>a+i.w,0)>U*.7)r.push([]);r.forEach((x,k)=>{out.push(x);ZN.push({z,k})})}return out}
+let LAY=[],ZN=[];const ZH={envie:'Add a book you dream of',lu:'Add your first book'},zo=o=>o.shelf==='envie'?'envie':'lu',inZ=z=>[...items.values()].filter(o=>zo(o)===z&&(o.kind!=='dec'||Object.hasOwn(D,o.dec))).sort((a,b)=>a.pos-b.pos);
+/* trois planches : « My Shelf » en haut, une libre au milieu, la wishlist en bas. Lu ou à lire reste une info du livre. ZN donne la section de chaque planche */
+function zones(U){ZN=[];const out=[];for(const[z,m]of[['lu',2],['envie',1]])arrange(inZ(z),U,m).filter((r,k)=>k<m||r.length).forEach((x,k)=>{out.push(x);ZN.push({z,k})});return out}
 const plank=n=>{LAY.splice(n,0,[]);ZN.splice(n,0,{z:ZN[n-1].z})};
 const wide=o=>size(o)[0]+1+(o.kind==='dec'?2*Math.round(RW*.03):0);
 function settle(r,U){r.sort((a,b)=>a.x+a.w/2-b.x-b.w/2);let p=0;for(const i of r){i.x=Math.max(i.x,p);p=i.x+i.w}
@@ -405,14 +405,14 @@ function arrange(L,U,min){
  for(const r of rows){r.sort((a,b)=>a.x-b.x);let t=r.reduce((a,i)=>a+i.w,0);while(t>U+1&&r.length>1){const i=r.pop();t-=i.w;loose.push(i)}settle(r,U)}
  for(const i of loose){for(let n=0;;n++){const r=row(n);let p=0,k=r.findIndex(z=>{if(z.x-p>=i.w-1)return true;p=z.x+z.w;return false});if(k<0){if(r.length&&p+i.w>U+1)continue;k=r.length}i.x=p;r.splice(k,0,i);break}}
  while(rows.length>min&&!rows.at(-1).length)rows.pop();row(min-1);return rows}
-const keep=U=>{const ch=[],c={};LAY.forEach((r,n)=>{const z=ZN[n].z,m=c[z]=(c[z]??-1)+1;r.forEach((i,k)=>{const o=items.get(i.o.id),x=Math.max(0,Math.round(i.x/U*1e4)/1e4),pos=m*1000+k;if(o&&(o.shelf!==z||o.r!==m||o.x!==x||o.pos!==pos)){const u={...o,shelf:z,r:m,x,pos};if(o.shelf!==z&&o.kind==='book'){if(z==='lu')u.lu=Date.now();toast('Moved to '+SH[z])}ch.push(u)}})});ch.forEach(o=>items.set(o.id,o));draw();return Promise.all(ch.map(o=>put(o)))};
+const keep=U=>{const ch=[],c={};LAY.forEach((r,n)=>{const z=ZN[n].z,m=c[z]=(c[z]??-1)+1;r.forEach((i,k)=>{const o=items.get(i.o.id),x=Math.max(0,Math.round(i.x/U*1e4)/1e4),pos=m*1000+k;if(o&&(zo(o)!==z||o.r!==m||o.x!==x||o.pos!==pos)){const u={...o,r:m,x,pos};if(zo(o)!==z){u.shelf=z==='envie'?z:o.kind==='book'?'alire':'lu';if(o.kind==='book')toast('Moved to '+(z==='envie'?'Wishlist':cfg.name||'My Shelf'))}ch.push(u)}})});ch.forEach(o=>items.set(o.id,o));draw();return Promise.all(ch.map(o=>put(o)))};
 /* étagère complète : rangées, planches, lumières, plaque */
 function build(el,L,c,W,min,plate,cls,rh=196){
  const k=look(el,c),bh=Math.round(Math.max(12,Math.min(22,rh*.082)));
  RH=Math.min(172,Math.round(rhOf(rh,1)));RW=Math.min(148,Math.round(rhOf(rh,cls?.86:.8)));el.style.setProperty('--rh',rh+'px');el.style.setProperty('--bh',bh+'px');
- const lay=cls?arrange(L,W-34,min):zones(W-34);if(!cls)LAY=lay;const own=plate&&plate!=='My Shelf'&&!cls,cnt=z=>list(z).filter(o=>o.kind==='book').length,lab=i=>cls?(plate&&i===0?esc(plate):''):ZN[i].k===0?ZT[ZN[i].z].replace('&','&amp;')+(cnt(ZN[i].z)?` <em>${cnt(ZN[i].z)}</em>`:''):'';
+ const lay=cls?arrange(L,W-34,min):zones(W-34);if(!cls)LAY=lay;const lab=i=>cls?(plate&&i===0?esc(plate):''):ZN[i].k?'':ZN[i].z==='lu'?esc(plate):'Wishlist';
  const rows=lay.map(r=>{let e=0;return r.map(i=>{const x=Math.max(e,Math.round(i.x)),g=x-e;e=x+i.w-1;return node(i.o,cls?'div':'button',g)})});
- return`<div class="cap">${garland(W,k.l)}${own?`<span class="plate top">${esc(plate)}</span>`:''}</div>`+k.post+rows.map((r,i)=>`<div class="row">${r.join('')}${!cls&&!r.length&&ZN[i].k===0&&ready&&[...items.values()].some(o=>o.kind==='book')?`<button class="zh" data-z="${ZN[i].z}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>${ZH[ZN[i].z]}</button>`:''}${i<rows.length-1?garland(W,k.l):''}${lab(i)?`<span class="plate">${lab(i)}</span>`:''}</div>`).join('');
+ return`<div class="cap">${garland(W,k.l)}</div>`+k.post+rows.map((r,i)=>`<div class="row">${r.join('')}${!cls&&!r.length&&ZN[i].k===0&&!inZ(ZN[i].z).length&&ready&&[...items.values()].some(o=>o.kind==='book')?`<button class="zh" data-z="${ZN[i].z}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>${ZH[ZN[i].z]}</button>`:''}${i<rows.length-1?garland(W,k.l):''}${lab(i)?`<span class="plate">${lab(i)}</span>`:''}</div>`).join('');
 }
 const GY=()=>{const d=new Date;return d.getFullYear()+(d.getMonth()>=10?1:0)};
 const nRead=()=>{const y=GY();return[...items.values()].filter(o=>o.kind==='book'&&o.shelf==='lu'&&new Date(o.lu||o.at||0).getFullYear()===y).length};
@@ -426,6 +426,7 @@ function paint(){
  if(le){lecture();return}
  const E=![...items.values()].some(o=>o.kind==='book'),n=sz(),CH=$('case').clientHeight-12,rh=Math.max(92,Math.floor(CH/n));
  if(ready&&cfg.done&&CH>200&&cfg.szy!==n){const o=cfg.szy?Math.min(148,rhOf(Math.floor(CH/cfg.szy),.86)):cfg.szx?rhOf(Math.max(92,Math.floor(CH/cfg.szx)),1):rhOf(Math.max(150,Math.floor(CH/Math.max(2,Math.min(4,+cfg.rows||2)))),1),k=Math.min(148,rhOf(rh,.86))/o;const ch=[...items.values()].filter(i=>i.x>0).map(i=>({...i,x:Math.min(1,Math.round(i.x*k*1e4)/1e4)}));ch.forEach(i=>items.set(i.id,i));ch.forEach(i=>put(i));saveCfg({szy:n});cfg.szy=n}
+ if(ready&&cfg.done&&cfg.lay!==3){const n=Math.max(1,...list('lu').map(o=>(o.r??0)+1)),ch=list('alire').map(o=>({...o,pos:o.pos+1e5,...(Number.isInteger(o.r)?{r:o.r+n}:{})}));ch.forEach(o=>items.set(o.id,o));ch.forEach(o=>put(o));cfg.lay=3;saveCfg({lay:3})}
  $('rows').innerHTML=build($('case'),[],cfg,W,n,cfg.name||'My Shelf',0,rh);
  $('empty').hidden=!E||!cfg.done;
  $('eT').textContent=!ready?'Opening…':'Shelve your first book';
@@ -582,7 +583,7 @@ async function blurb(o){
 /* ---------- fiche livre ---------- */
 let bk=null;
 const seeIt=id=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=document.querySelector(`#rows [data-id="${id}"]`)?.closest('.row');r?.scrollIntoView({block:'nearest',behavior:calmM()?'auto':'smooth'})}));
-const last=t=>(list(t).at(-1)?.pos??0)+1;
+const last=t=>(inZ(t==='envie'?t:'lu').at(-1)?.pos??0)+1;
 const seg=(id,opts,val,fn)=>{$(id).innerHTML=opts.map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${String(k)===String(val)}">${v}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(c=>c.setAttribute('aria-pressed',c===b));fn(b.dataset.k)}};
 function openBook(o){
  const isNew=!o||o.isNew;
@@ -607,11 +608,11 @@ $('fBook').onsubmit=e=>{e.preventDefault();
  const{isNew,...o}=bk,old=items.get(o.id);o.t=o.t.trim();o.a=o.a.trim();
  if(isNew){o.id=uid();o.at=Date.now()}
  if(o.shelf==='lu'&&old?.shelf!=='lu')o.lu=Date.now();
- if(isNew||old?.shelf!==o.shelf){o.pos=last(o.shelf);delete o.r;delete o.x}else{o.pos=old.pos;o.r=old.r;o.x=old.x}
+ if(isNew||zo(old)!==zo(o)){o.pos=last(o.shelf);delete o.r;delete o.x}else{o.pos=old.pos;o.r=old.r;o.x=old.x}
  if(old?.photo&&mode==='cloud'&&old.photo!==o.photo&&!old.photo.startsWith('data:'))assets.delete(old.photo).catch(()=>{});
  $('dBook').close();if(isNew)tab=o.shelf;put(o);
- if(isNew||old?.shelf!==o.shelf)seeIt(o.id);
- else if(old&&old.shelf!==o.shelf)toast('Moved to '+SH[o.shelf])};
+ if(isNew||zo(old)!==zo(o))seeIt(o.id);
+ else if(old&&zo(old)!==zo(o))toast('Moved to '+(o.shelf==='envie'?'Wishlist':cfg.name||'My Shelf'))};
 $('bDel').onclick=()=>{const o=items.get(bk.id);$('dBook').close();if(o)drop(o)};
 /* ---------- recherche Open Library ---------- */
 let sid=0,sT=0,ab=null,found=[];
@@ -932,7 +933,7 @@ $('bFind').onclick=()=>{const f=$('find');f.hidden=!f.hidden;if(f.hidden){q=f.va
 $('find').oninput=()=>{q=$('find').value.trim();paint();document.querySelector('.it.bk:not(.dim)')?.scrollIntoView({block:'nearest'})};
 const ro=new ResizeObserver(draw);ro.observe($('case'));
 /* mises à jour : vérifiées à chaque retour dans l'app, installées toutes seules ; les livres ne bougent pas */
-const VER='24 Dec 2026 · 29';$('ver').textContent='Version: '+VER;
+const VER='24 Dec 2026 · 30';$('ver').textContent='Version: '+VER;
 if('serviceWorker'in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let last=Date.now(),want=false;
  const calm=()=>$('ob').hidden&&!document.querySelector('dialog[open]')&&!dr,go=()=>{if(want&&calm()){want=false;location.reload()}};
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>3e4){last=Date.now();r.update().catch(()=>{})}go()})).catch(()=>{});

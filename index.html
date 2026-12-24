@@ -91,10 +91,10 @@ header{padding:calc(var(--top) + 12px) max(16px,env(safe-area-inset-right,0px)) 
 [data-f=flottant] .row::after{box-shadow:0 0 10px 1px #ffc67a8c,0 7px 22px 3px #ffb45a66,0 -4px 16px #ffc67a59,0 1px 1px #000a}
 .eq{position:absolute;pointer-events:none;left:calc(12px - var(--bh,16px)*.85);bottom:calc(var(--bh,16px)*-1.104);width:calc(var(--bh,16px)*3.962);height:calc(var(--bh,16px)*6.34);background:url(a-eq-laiton.webp) 0 0/100% 100%;filter:drop-shadow(5px 5px 4px #0008)}.eq.r{left:auto;right:calc(12px - var(--bh,16px)*.85);transform:scaleX(-1)}.eq.f{z-index:3;clip-path:inset(62.500% 55.500% 13% 19%);filter:none}[data-f=fer] .eq{background-image:url(a-eq-fer.webp)}
 #case:not([data-f=biblio])::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(#0009,#0000);pointer-events:none}
-.lm{position:absolute;isolation:isolate;pointer-events:none;top:-9px;width:46px;height:30px;margin-left:-23px}.lm::before{content:"";position:absolute;inset:0;background:url(a-lampe.webp) 0 0/100% 100%;clip-path:inset(9px 0 0)}
-.lm::after{content:"";position:absolute;z-index:-1;left:50%;top:14px;width:min(330px,84vw);height:calc(var(--rh,196px) - 30px);transform:translateX(-50%);background:radial-gradient(50% 92% at 50% 7%,#ffdca399,#ffc67d5c 26%,#ffb35829 56%,#ffab4a0a 82%,#0000);-webkit-mask:linear-gradient(#0000,#000 24px);mask:linear-gradient(#0000,#000 24px)}
-.lm.spots{top:-2px;width:23px;height:23px;margin-left:-11.500px}.lm.spots::before{background-image:url(a-spot.webp);clip-path:none}.lm.spots::after{top:12px;width:min(250px,64vw)}
-.lm.ampoules{top:-15px;width:17px;height:33px;margin-left:-8.500px}.lm.ampoules::before{background-image:url(a-ampoule.webp);clip-path:inset(15px -9px 0)}.lm.ampoules::after{top:-60px;height:170px;width:300px;background:radial-gradient(closest-side,#ffbe6a8c,#ffa84a38 45%,#0000);-webkit-mask:linear-gradient(#0000 74px,#000 84px);mask:linear-gradient(#0000 74px,#000 84px)}
+.lm{position:absolute;isolation:isolate;pointer-events:none;top:-12px;width:55px;height:36px;margin-left:-27.500px}.lm::before{content:"";position:absolute;inset:0;background:url(a-lampe.webp) 0 0/100% 100%;clip-path:inset(12px 0 0)}
+.lm::after{content:"";position:absolute;z-index:-1;left:50%;top:17px;width:min(360px,92vw);height:calc(var(--rh,196px) - 30px);transform:translateX(-50%);background:radial-gradient(50% 92% at 50% 7%,#ffdca399,#ffc67d5c 26%,#ffb35829 56%,#ffab4a0a 82%,#0000);-webkit-mask:linear-gradient(#0000,#000 24px);mask:linear-gradient(#0000,#000 24px)}
+.lm.spots{top:-6px;width:28px;height:28px;margin-left:-14px}.lm.spots::before{background-image:url(a-spot.webp);clip-path:inset(6px 0 0)}.lm.spots::after{top:16px;width:min(280px,72vw)}
+.lm.ampoules{top:-20px;width:20px;height:39px;margin-left:-10px}.lm.ampoules::before{background-image:url(a-ampoule.webp);clip-path:inset(20px -9px 0)}.lm.ampoules::after{top:-55px;height:180px;width:330px;background:radial-gradient(closest-side,#ffbe6a8c,#ffa84a38 45%,#0000);-webkit-mask:linear-gradient(#0000 74px,#000 84px);mask:linear-gradient(#0000 74px,#000 84px)}
 [data-l=galerie] .row::before,[data-l=spots] .row::before,[data-l=ampoules] .row::before{content:"";position:absolute;z-index:2;inset:0 0 var(--bh,16px);pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(#0000,#ffdca073 24%,#0000 74%)}
 .it.dc{isolation:isolate}.dc .pic{position:relative;z-index:1;filter:drop-shadow(5px 2px 5px #000b)}
 .dc::before{content:"";position:absolute;z-index:0;left:-4%;right:-8%;bottom:-5px;height:13px;border-radius:50%;background:radial-gradient(closest-side,#000 25%,#000d 55%,#0000)}
@@ -967,7 +967,7 @@ $('bFind').onclick=()=>{const f=$('find');f.hidden=!f.hidden;if(f.hidden){q=f.va
 $('find').oninput=()=>{q=$('find').value.trim();paint();document.querySelector('.it.bk:not(.dim)')?.scrollIntoView({block:'nearest'})};
 const ro=new ResizeObserver(draw);ro.observe($('case'));
 /* mises à jour : vérifiées à chaque retour dans l'app, installées toutes seules ; les livres ne bougent pas */
-const VER='24 Dec 2026 · 34';$('ver').textContent='Version: '+VER;
+const VER='24 Dec 2026 · 35';$('ver').textContent='Version: '+VER;
 if('serviceWorker'in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let last=Date.now(),want=false;
  const calm=()=>$('ob').hidden&&!document.querySelector('dialog[open]')&&!dr,go=()=>{if(want&&calm()){want=false;location.reload()}};
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>3e4){last=Date.now();r.update().catch(()=>{})}go()})).catch(()=>{});
